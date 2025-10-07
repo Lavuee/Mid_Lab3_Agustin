@@ -1,0 +1,12 @@
+<div class="task-list">
+    <h3>Task List</h3>
+    <ul class="list-group">
+      <li *ngFor="let task of taskService.getTasks()" class="list-group-item">
+        <input type="checkbox" [checked]="task.completed" (change)="toggle(task.id)">
+        <span [class.completed]="task.completed">
+          {{ task.title }}
+        </span>
+      </li>
+    </ul>
+    <p><b>Total Tasks:</b> {{ taskService.getTotalTasks() }}</p>
+  </div>
