@@ -17,7 +17,7 @@ export class TaskService {
     return this.tasks;
   }
 
-  addTask(title: string) {
+  addTask(title: string): void {
     this.tasks.push({
       id: this.nextId++,
       title,
@@ -25,18 +25,26 @@ export class TaskService {
     });
   }
 
-  toggleTask(id: number) {
+  toggleTask(id: number): void {
     const task = this.tasks.find(t => t.id === id);
     if (task) {
       task.completed = !task.completed;
     }
   }
 
-  deleteSelectedTasks(selectedIds: number[]) {
-    this.tasks = this.tasks.filter(task => !selectedIds.includes(task.id));
+  deleteSelectedTasks(ids: number[]): void {
+    this.tasks = this.tasks.filter(t => !ids.includes(t.id));
   }
 
   getTotalTasks(): number {
     return this.tasks.length;
+  }
+
+  getCompletedTasks(): number {
+    return this.tasks.filter(t => t.completed).length;
+  }
+
+  getRemainingTasks(): number {
+    return this.tasks.filter(t => !t.completed).length;
   }
 }

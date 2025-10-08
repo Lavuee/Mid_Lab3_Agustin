@@ -4,15 +4,26 @@
   <li *ngFor="let task of tasks">
     <input
       type="checkbox"
-      [checked]="selectedTasks.includes(task.id)"
+      [checked]="task.completed"
       (change)="toggleSelection(task.id)"
     />
-    <span [class.completed]="selectedTasks.includes(task.id)">
+    <span [class.completed]="task.completed">
       {{ task.title }}
     </span>
   </li>
 </ul>
 
-<button (click)="deleteSelected()" [disabled]="selectedTasks.length === 0">
+<button
+  class="btn"
+  (click)="deleteSelected()"
+  [disabled]="selectedTasks.length === 0"
+>
   Delete Selected
 </button>
+
+<div class="summary">
+  <h3>Task Summary</h3>
+  <p><strong>Total Tasks:</strong> {{ totalTasks }}</p>
+  <p><strong>Completed Tasks:</strong> {{ completedTasks }}</p>
+  <p><strong>Remaining Tasks:</strong> {{ remainingTasks }}</p>
+</div>
