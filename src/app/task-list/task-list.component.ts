@@ -10,9 +10,28 @@ import { TaskService, Task } from '../services/task.service';
   styleUrl: './task-list.component.css'
 })
 export class TaskListComponent {
-  constructor(public taskService: TaskService) {}
+  tasks: Task[] = [];
+  selectedTasks: number[] = [];
 
-  toggle(id: number) {
-    this.taskService.toggleTask(id);
+  constructor(private taskService: TaskService) {
+    this.loadTasks();
+  }
+
+  loadTasks() {
+    this.tasks = this.taskService.getTasks();
+  }
+
+  toggleSelection(taskId: number) {
+    if (this.selectedTasks.includes(taskId)) {
+      this.selectedTasks = this.selectedTasks.filter(id => id !== taskId);
+    } else {
+      this.selectedTasks.push(taskId);
+    }
+  }
+
+  deleteSelected() {
+    this.taskService.deleteSelectedTasks(this.selectedTasks);
+    this.selectedTasks = [];
+    this.loadTasks();
   }
 }

@@ -32,6 +32,10 @@ export class TaskService {
     }
   }
 
+  deleteSelectedTasks(selectedIds: number[]) {
+    this.tasks = this.tasks.filter(task => !selectedIds.includes(task.id));
+  }
+
   getTotalTasks(): number {
     return this.tasks.length;
   }
