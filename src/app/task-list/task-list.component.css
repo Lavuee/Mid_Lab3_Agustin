@@ -1,0 +1,59 @@
+.task-list {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  color: rgb(190, 169, 169);
+}
+
+.task-list h3 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: rgb(161, 80, 50);
+  text-align: center;
+}
+
+.task-list p {
+  margin-top: 1rem;
+  text-align: center;
+  color: rgb(161, 80, 50);
+  font-weight: 500;
+}
+
+.task-list .list-group {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.task-list .list-group-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  background: rgb(194, 155, 140);
+  color: #ddd;
+  transition: background 0.15s ease;
+}
+
+.task-list input[type="checkbox"] {
+  margin-right: 0.8rem;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.task-list span {
+  flex: 1;
+  font-size: 1rem;
+  color: black;
+}
+
+.task-list span.completed {
+  text-decoration: line-through;
+  color: orangered;
+}
